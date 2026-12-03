@@ -781,11 +781,14 @@ Item {
       finish()
     }
     // When the plugin is unloaded, Quickshell kills `timeout` alone, and the
-    // rest of its group would run on with nothing left to end it. `timeout`
-    // still runs while this handler does, so its PID is the group's ID and
-    // cannot have been reused; the group is ended from outside the shell.
+    // rest of its group would run on with nothing left to end it. The group
+    // is ended from outside the shell instead. `timeout` leads the group, so
+    // the group's ID is its PID, and the kernel keeps that ID reserved while
+    // anything in the group is left, however soon `timeout` itself is gone.
+    // PIDs 0 and 1 never pass: `kill -KILL -- -1` would end every process
+    // of the user's.
     Component.onDestruction: {
-      if (running && processId) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
+      if (running && processId > 1) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
     }
   }
 
