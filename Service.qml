@@ -780,6 +780,13 @@ Item {
       ended = true
       finish()
     }
+    // When the plugin is unloaded, Quickshell kills `timeout` alone, and the
+    // rest of its group would run on with nothing left to end it. `timeout`
+    // still runs while this handler does, so its PID is the group's ID and
+    // cannot have been reused; the group is ended from outside the shell.
+    Component.onDestruction: {
+      if (running && processId) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
+    }
   }
 
   Component.onCompleted: readProc.start(["bash", "-c",

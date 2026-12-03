@@ -188,6 +188,11 @@ Panel {
       if (Model.pasteText(clipboardText.text, 1) === "") return
       nameField.edit(nameField.selectionStart, nameField.selectionEnd, clipboardText.text)
     }
+    // Unloading kills `timeout` alone; end the rest of its group as well
+    // (see Runner in Service.qml).
+    Component.onDestruction: {
+      if (running && processId) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
+    }
   }
 
   function startNaming(profileId) {
