@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -201,7 +202,7 @@ BarWidget {
         visible: root.screenNumber > 0
         textFormat: Text.PlainText
         text: String(root.screenNumber)
-        color: root.bar ? root.bar.barForeground : Color.foreground
+        color: root.bar ? root.bar.barForeground : Commons.Color.foreground
         font.family: button.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true

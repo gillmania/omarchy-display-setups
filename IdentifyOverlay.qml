@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // A number in the corner of every screen, the same number its tile carries in
@@ -44,8 +45,8 @@ Item {
         width: Math.max(Style.space(170), labels.implicitWidth + Style.space(40))
         height: labels.implicitHeight + Style.space(28)
         radius: Style.cornerRadius * 2
-        color: Color.popups.background
-        border.color: Color.accent
+        color: Commons.Color.popups.background
+        border.color: Commons.Color.accent
         border.width: 2
 
         Column {
@@ -57,7 +58,7 @@ Item {
             textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: String(badge.number)
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.font.family
             font.pixelSize: Style.space(64)
             font.bold: true
@@ -67,7 +68,7 @@ Item {
             textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: badge.monitor ? Model.shortName(badge.monitor) : badge.modelData.name
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.font.family
             font.pixelSize: Style.font.body
           }
@@ -76,7 +77,7 @@ Item {
             textFormat: Text.PlainText
             anchors.horizontalCenter: parent.horizontalCenter
             text: badge.modelData.name
-            color: Qt.darker(Color.foreground, 1.4)
+            color: Qt.darker(Commons.Color.foreground, 1.4)
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
           }
