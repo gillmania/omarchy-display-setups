@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -43,7 +44,7 @@ Panel {
   property bool naming: false
   property string renamingId: ""
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.5)
   readonly property string fontFamily: bar && bar.fontFamily ? bar.fontFamily : Style.font.family
 
@@ -475,7 +476,7 @@ Panel {
                 radius: Style.cornerRadius
                 color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, isSelected ? 0.22 : 0.08)
                 border.width: isSelected ? 2 : 1
-                border.color: isSelected ? Color.accent : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.35)
+                border.color: isSelected ? Commons.Color.accent : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.35)
 
                 Column {
                   anchors.centerIn: parent
@@ -548,9 +549,9 @@ Panel {
               width: canvas.ghost ? Math.max(1, canvas.ghost.width * canvas.factor - 2) : 0
               height: canvas.ghost ? Math.max(1, canvas.ghost.height * canvas.factor - 2) : 0
               radius: Style.cornerRadius
-              color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.18)
+              color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
               border.width: 2
-              border.color: Color.accent
+              border.color: Commons.Color.accent
             }
           }
 
@@ -1024,7 +1025,7 @@ Panel {
             visible: root.serviceReady && root.service.darkNotice !== ""
             width: parent.width
             text: root.serviceReady ? root.service.darkNotice : ""
-            color: bar ? bar.urgent : Color.urgent
+            color: bar ? bar.urgent : Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
@@ -1035,7 +1036,7 @@ Panel {
             visible: root.serviceReady && root.service.lastError !== ""
             width: parent.width
             text: root.serviceReady ? root.service.lastError : ""
-            color: bar ? bar.urgent : Color.urgent
+            color: bar ? bar.urgent : Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
@@ -1046,7 +1047,7 @@ Panel {
             visible: root.serviceReady && root.service.storeWriteError !== ""
             width: parent.width
             text: root.serviceReady ? root.service.storeWriteError : ""
-            color: bar ? bar.urgent : Color.urgent
+            color: bar ? bar.urgent : Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
@@ -1057,7 +1058,7 @@ Panel {
             visible: root.storeBroken
             width: parent.width
             text: root.storeBroken ? root.service.storeError + " It has been left untouched, and nothing can be saved until it is fixed or set aside." : ""
-            color: bar ? bar.urgent : Color.urgent
+            color: bar ? bar.urgent : Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
