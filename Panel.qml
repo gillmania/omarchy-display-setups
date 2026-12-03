@@ -191,7 +191,7 @@ Panel {
     // Unloading kills `timeout` alone; end the rest of its group as well
     // (see Runner in Service.qml).
     Component.onDestruction: {
-      if (running && processId) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
+      if (running && processId > 1) Quickshell.execDetached(["kill", "-KILL", "--", "-" + processId])
     }
   }
 
